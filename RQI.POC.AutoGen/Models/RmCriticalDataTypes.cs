@@ -37,6 +37,9 @@ namespace RQI.POC.AutoGen.Models
             // ** Init
             _criticalDataTypes = new List<CriticalDataType>();
 
+            // ** A profile with no criticalDataTypeTables has nothing to load (the SQL would be empty)
+            if (string.IsNullOrWhiteSpace(Utilities.CriticalDataTypesTablesList)) return _criticalDataTypes;
+
             // ** Build the SQL Statement
             BuildSqlStatement();
 

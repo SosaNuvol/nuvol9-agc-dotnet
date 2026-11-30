@@ -1,0 +1,50 @@
+{
+  // YSA14 bishopric tool (SosaNuvol/YSA14-Spanish-MRM). Generates the EF models, DbContext, repositories and unit
+  // of work for the YSA schema in SOS_YSA14SP.
+  "name": "YSA14",
+
+  // Folder that the output and template paths below are relative to.
+  // Relative to this file, or absolute. Override per run with --project-root.
+  "projectRoot": "D:\\CodeBaseYSA14\\Repos\\YSA14-Spanish-MRM",
+
+  // Connection name, resolved from connections.local.json, %APPDATA%\Nuvol9\AGC\connections.json
+  // or the AGC_Connections__Ysa14Dev environment variable. Never put the connection string here.
+  // Dev is DESKTOP-GAHBRKG / SOS_YSA14SP with Windows auth.
+  "connection": "Ysa14Dev",
+
+  "schemas": {
+    "tables": [ "YSA" ]
+  },
+
+  "namespaces": {
+    "data": "Ysa14.Data",
+    "dbContext": "Ysa14.Data.Repository",
+    "unitOfWork": "Ysa14.DataAccess"
+  },
+  "dbContext": {
+    "className": "Ysa14DbContext",
+    "connectionStringName": "DefaultConnection"
+  },
+
+  // Explicit template files are relative to projectRoot. The DbContext, repository and unit of work templates come
+  // from "templatesDir" (relative to this file).
+  "templatesDir": "templates",
+  "templates": {
+    "table": "Source/Ysa14/Ysa14.Data/Templates/TableModel.txt",
+    "view": "Source/Ysa14/Ysa14.Data/Templates/ViewModel.txt",
+    "userType": "Source/Ysa14/Ysa14.Data/Templates/UDDTModel.txt",
+    "sproc": "Source/Ysa14/Ysa14.DataAccess/Templates/SPROC.txt",
+    "proxyType": "Source/Ysa14/Ysa14.Data/Templates/ProxyTableLookupModel.txt"
+  },
+
+  // Relative to projectRoot.
+  "output": {
+    "dataModels": "Source/Ysa14/Ysa14.Data",
+    "dataAccess": "Source/Ysa14/Ysa14.DataAccess",
+    "repository": "Source/Ysa14/Ysa14.Data.Repository",
+    "dataEntity": "Source/Ysa14/Ysa14.Data.Entity",
+    "proxyTypes": "Source/Ysa14/Ysa14.Data/Utilities",
+    "unitOfWork": "Source/Ysa14/Ysa14.DataAccess/UnitOfWork.generated.cs",
+    "unitOfWorkInterface": "Source/Ysa14/Ysa14.DataAccess/IUnitOfWork.generated.cs"
+  }
+}
