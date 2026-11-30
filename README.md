@@ -53,6 +53,7 @@ Profiles in this repo:
 
 - [`profiles/solasta`](profiles/solasta/agc.profile.json): Solasta ERP API (`solasta-lighting-est-api`), with its DbContext, repository and unit of work templates in `profiles/solasta/templates`.
 - [`profiles/noah`](profiles/noah/agc.profile.json): NOAH / GBDC.
+- [`profiles/ysa14`](profiles/ysa14/agc.profile.json): YSA14 bishopric tool (`YSA14-Spanish-MRM`, schema `YSA` in `SOS_YSA14SP`), with its DbContext, repository and unit of work templates in `profiles/ysa14/templates`.
 
 ### Adding a project
 
