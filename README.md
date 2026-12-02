@@ -45,6 +45,7 @@ A profile is `profiles/<name>/agc.profile.json` (comments allowed). The profile 
 | `templates.<kind>` | Explicit template file, relative to `projectRoot`. Kinds: `table`, `view`, `userType`, `sproc`, `proxyType`, `dbContext`, `repositoryInterface`, `repository`, `unitOfWork`, `unitOfWorkInterface`. |
 | `templatesDir` | Folder (relative to the profile, default `templates`) searched for any template not listed in `templates`. After that, AGC's built-in `Templates\Files` are used. |
 | `output.<kind>` | Output folders, relative to `projectRoot`: `dataModels`, `dataAccess`, `repository`, `dataEntity`, `proxyTypes`, plus the files `unitOfWork` and `unitOfWorkInterface`. |
+| `nullableReferenceTypes` | `true` writes models and UDDTs for a `#nullable enable` context: NOT NULL `string`, `byte[]` and navigation properties get `= null!`, and nullable `string`/`byte[]` UDDT columns get `?`. The profile's `table` and `userType` templates must then start with `#nullable enable`. Default `false`, which keeps the old output. |
 | `include`, `exclude`, `columns`, `sql`, `naming`, `fileExtension` | Filters and naming rules. Defaults come from `RQI.POC.AutoGenConsole/agc.defaults.json`; a profile overrides any of them. |
 
 Lists can be JSON arrays or comma-separated strings. An array in a profile replaces the default list completely.

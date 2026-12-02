@@ -64,6 +64,7 @@ namespace RQI.POC.AutoGenConsole.Configuration
         private static readonly Dictionary<string, string> ValueSettings = new Dictionary<string, string>
         {
             { "fileExtension", P + "AutogGenFileExtension" },
+            { "nullableReferenceTypes", P + "NullableReferenceTypes" },
             { "naming:regexIgnoreCase", P + "RegexIgnoreCase" },
             { "naming:regexMatchExpression", P + "RegexMatchExpression" },
             { "naming:regexReplaceExpression", P + "RegexReplaceExpression" },

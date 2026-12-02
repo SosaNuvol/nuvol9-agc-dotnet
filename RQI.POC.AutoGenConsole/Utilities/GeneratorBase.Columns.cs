@@ -31,7 +31,7 @@ namespace RQI.POC.AutoGenConsole.Utilities
                     sb.AppendLine($"\t[Key]");
                 }
                 sb.AppendLine($"\t[Column(\"{column.Name}\", TypeName=\"{column.ColumnTypeName}\"){AddRequired(!column.IsNullable)}]");
-                sb.AppendLine($"\tpublic virtual {column.SysType}{GetQuestionMarkIfNullable(column)} {column.CleanName} {{ get; set; }}");
+                sb.AppendLine($"\tpublic virtual {column.SysType}{GetQuestionMarkIfNullable(column)} {column.CleanName} {{ get; set; }}{GetNullForgivingInitializer(IsReferenceType(column.SysType), column.IsNullable)}");
             }
 
             return sb.ToString();
@@ -40,6 +40,21 @@ namespace RQI.POC.AutoGenConsole.Utilities
         public string GetQuestionMarkIfNullable(Column column)
         {
             return column.IsNullable ? "?" : string.Empty;
+        }
+
+        /// <summary>
+        /// With nullableReferenceTypes on, a reference type that cannot be null (a NOT NULL string or byte[] column,
+        /// or the navigation of a NOT NULL foreign key) is initialized with <c>null!</c>, the EF Core pattern: EF
+        /// sets it when it reads the row, and the compiler no longer warns that it is null after the constructor.
+        /// </summary>
+        private static string GetNullForgivingInitializer(bool isReferenceType, bool isNullable)
+        {
+            return RQI.POC.AutoGen.Utilities.NullableReferenceTypes && !isNullable && isReferenceType ? " = null!;" : string.Empty;
+        }
+
+        private static bool IsReferenceType(string sysType)
+        {
+            return sysType == "string" || sysType == "byte[]";
         }
 
         public string BuildColumns(UserDefinedType udType)
@@ -52,7 +67,10 @@ namespace RQI.POC.AutoGenConsole.Utilities
                 if (definition.IsHistorical) continue;
                 sb.AppendLine("");
                 sb.AppendLine($"\t[Column(\"{definition.Name}\", TypeName=\"{definition.DataType}\"){AddRequired(!definition.IsNullable)}]");
-                sb.AppendLine($"\tpublic virtual {definition.SysType} {definition.CleanName} {{ get; set; }}");
+                // ** Value types keep their historical non-nullable type; with nullableReferenceTypes on, a nullable
+                // ** string or byte[] is marked with ? and a NOT NULL one is initialized with null!
+                var nullableReference = RQI.POC.AutoGen.Utilities.NullableReferenceTypes && definition.IsNullable && IsReferenceType(definition.SysType) ? "?" : string.Empty;
+                sb.AppendLine($"\tpublic virtual {definition.SysType}{nullableReference} {definition.CleanName} {{ get; set; }}{GetNullForgivingInitializer(IsReferenceType(definition.SysType), definition.IsNullable)}");
             }
             return sb.ToString();
         }
@@ -85,7 +103,7 @@ namespace RQI.POC.AutoGenConsole.Utilities
                 sb.AppendLine("\t#region Foreign Keys");
                 foreach (var foreignKeyColumn in foreignKeyColumns)
                 {
-                    sb.AppendLine($"\tpublic virtual {GetSchemaName(tableSchema, foreignKeyColumn.ForeignKeyTableSchemaName)}{foreignKeyColumn.ForeignKeyClassName}{GetQuestionMarkIfNullable(foreignKeyColumn)} {foreignKeyColumn.ForeignKeyClassName} {{ get; set; }}");
+                    sb.AppendLine($"\tpublic virtual {GetSchemaName(tableSchema, foreignKeyColumn.ForeignKeyTableSchemaName)}{foreignKeyColumn.ForeignKeyClassName}{GetQuestionMarkIfNullable(foreignKeyColumn)} {foreignKeyColumn.ForeignKeyClassName} {{ get; set; }}{GetNullForgivingInitializer(true, foreignKeyColumn.IsNullable)}");
                 }
                 sb.AppendLine("\t#endregion");
             }
