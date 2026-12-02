@@ -445,6 +445,26 @@ namespace RQI.POC.AutoGen
         }
 
         /// <summary>
+        /// When true (profile <c>nullableReferenceTypes</c>), the model and UDDT generators write code for a
+        /// <c>#nullable enable</c> context: NOT NULL string, byte[] and navigation properties get <c> = null!</c>, and
+        /// nullable string or byte[] UDDT columns get <c>?</c>. The templates must carry the <c>#nullable enable</c>.
+        /// </summary>
+        public static bool NullableReferenceTypes
+        {
+            get
+            {
+                // ** Init
+                var rawValue = AgcSettings.Get("RQI.POC.AutoGen.NullableReferenceTypes");
+
+                // ** Check configuration value
+                if (bool.TryParse(rawValue, out var result)) return result;
+
+                // ** Return result
+                return false;
+            }
+        }
+
+        /// <summary>
         /// This is the expression used to replace a value in a table name.
         /// </summary>
         public static string RegexReplaceExpression

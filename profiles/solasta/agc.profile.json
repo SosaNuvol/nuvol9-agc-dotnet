@@ -26,6 +26,10 @@
     "connectionStringName": "DefaultConnection"
   },
 
+  // The Solasta templates start with #nullable enable, so the models are written for it: NOT NULL strings,
+  // byte[] and navigations get "= null!", nullable UDDT strings get "?".
+  "nullableReferenceTypes": true,
+
   // Explicit template files are relative to projectRoot. Any template not listed here is taken from
   // "templatesDir" (relative to this file, default "templates"), then from AGC's built-in Templates\Files.
   "templatesDir": "templates",
