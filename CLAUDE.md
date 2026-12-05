@@ -143,3 +143,4 @@ A file that differs only in its header dates or copyright year is left untouched
 - **Repositories are tables only.** `repositories`, `dbcontext` and `unitofwork` are built from tables, not views.
 - **Several namespaces are hard-coded in generators.** For example, `NOAHTablesGenerator` uses `"{namespaces.data}.Models.{Schema}"`. Grep the generator before assuming a namespace comes from the profile.
 - **Some naming is unused or misspelled.** `RQI.GEN.DbContextNamespance` is a long-standing typo that is used as the key, so keep it. The `NOAH` prefixes and `RQI.POC` names are historical.
+- **rowversion columns.** INFORMATION_SCHEMA reports a `rowversion` column as `timestamp`. It becomes `byte[]` with `[Timestamp]`, so EF Core uses it as a concurrency token and never writes it.
