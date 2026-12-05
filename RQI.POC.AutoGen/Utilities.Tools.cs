@@ -551,6 +551,9 @@ namespace RQI.POC.AutoGen
                 case "image":
                 case "binary":
                 case "varbinary":
+                case "timestamp":
+                case "rowversion":
+                    // rowversion (reported as "timestamp") is 8 bytes that SQL Server changes on every write.
                     sysType = "byte[]";
                     break;
             }
@@ -610,6 +613,7 @@ namespace RQI.POC.AutoGen
                 case "text":
                     return DbType.AnsiString;
                 case "timestamp":
+                case "rowversion":
                     return DbType.Binary;
                 case "tinyint":
                     return DbType.Byte;

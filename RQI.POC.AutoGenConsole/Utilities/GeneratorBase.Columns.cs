@@ -30,11 +30,24 @@ namespace RQI.POC.AutoGenConsole.Utilities
                 {
                     sb.AppendLine($"\t[Key]");
                 }
+                if (IsRowVersion(column.DataType))
+                {
+                    // EF Core then treats it as a concurrency token that the database generates: it is never
+                    // written, and an UPDATE or DELETE only succeeds while it still has the value that was read.
+                    sb.AppendLine("\t[Timestamp]");
+                }
                 sb.AppendLine($"\t[Column(\"{column.Name}\", TypeName=\"{column.ColumnTypeName}\"){AddRequired(!column.IsNullable)}]");
                 sb.AppendLine($"\tpublic virtual {column.SysType}{GetQuestionMarkIfNullable(column)} {column.CleanName} {{ get; set; }}{GetNullForgivingInitializer(IsReferenceType(column.SysType), column.IsNullable)}");
             }
 
             return sb.ToString();
+        }
+
+        /// <summary>A SQL Server rowversion column, which INFORMATION_SCHEMA reports as "timestamp".</summary>
+        private static bool IsRowVersion(string dataType)
+        {
+            return string.Equals(dataType, "timestamp", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(dataType, "rowversion", StringComparison.OrdinalIgnoreCase);
         }
 
         public string GetQuestionMarkIfNullable(Column column)
