@@ -12,7 +12,7 @@
 
   // Views, procedures, user types and critical data types use these unless listed separately.
   "schemas": {
-    "tables": [ "ACC", "ACT", "AFL", "ACE", "INE", "MAC", "MCH", "MSG", "QAL", "RSU" ]
+    "tables": [ "ACC", "ACT", "AFL", "ACE", "INE", "MAC", "MCH", "MSG", "QAL", "RSU", "WRK" ]
   },
   "criticalDataTypeTables": [ "[ACC].[DealerTenantTypes]" ],
 
